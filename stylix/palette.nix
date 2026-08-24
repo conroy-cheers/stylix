@@ -145,10 +145,12 @@ in
     };
 
     paletteGenerator = lib.mkOption {
-      description = "The palette generator executable.";
+      description = ''
+        Package providing a `palette-generator` executable, which accepts the
+        polarity, image, and output path as positional arguments and writes a
+        Base16 palette as JSON.
+      '';
       type = lib.types.package;
-      internal = true;
-      readOnly = true;
     };
 
     base16 = lib.mkOption {
