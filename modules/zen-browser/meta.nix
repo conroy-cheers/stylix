@@ -1,10 +1,13 @@
-{ lib, ... }:
-{
+{ lib, ... }: {
   name = "Zen Browser";
   homepage = "https://zen-browser.app";
-  maintainers = [ lib.maintainers.MrSom3body ];
+  maintainers = with lib.maintainers; [
+    MrSom3body
+    saadndm
+  ];
   description = ''
-    This module supports the [Zen Browser](https://zen-browser.app).
+    This module supports the [Zen Browser](https://zen-browser.app) provided by
+    [0xc000022070's Zen Browser flake](https://github.com/0xc000022070/zen-browser-flake).
 
     > [!IMPORTANT]
     >

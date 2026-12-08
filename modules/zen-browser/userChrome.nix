@@ -1,5 +1,4 @@
-{ colors, opacityHex }:
-with colors;
+{ colors, opacityHex }: with colors;
 ''
   :root {
     --zen-colors-primary: #${base02-hex} !important;
@@ -71,13 +70,13 @@ with colors;
   }
 
   #zenEditBookmarkPanelFaviconContainer {
-    background: #${base00-hex} !important;
+    background-color: #${base00-hex} !important;
   }
 
   #zen-media-controls-toolbar {
     & #zen-media-progress-bar {
       &::-moz-range-track {
-        background: #${base02-hex}${opacityHex} !important;
+        background-color: #${base02-hex}${opacityHex} !important;
       }
     }
   }

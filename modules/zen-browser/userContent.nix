@@ -1,5 +1,4 @@
-{ colors, opacityHex }:
-with colors;
+{ colors, opacityHex }: with colors;
 ''
   /* Common variables affecting all pages */
   @-moz-document url-prefix("about:") {
@@ -10,6 +9,11 @@ with colors;
       --color-accent-primary-active: #${base0D-hex} !important;
       background-color: #${base00-hex}${opacityHex} !important;
       --in-content-page-background: #${base00-hex}${opacityHex} !important;
+      --background-color-canvas: #${base00-hex}${opacityHex} !important;
+    }
+
+    input {
+      background-color: #${base02-hex}${opacityHex} !important;
     }
   }
 
@@ -70,12 +74,12 @@ with colors;
     }
 
     groupbox , moz-card{
-      background: #${base00-hex}${opacityHex} !important;
+      background-color: #${base00-hex}${opacityHex} !important;
     }
 
     button,
     groupbox menulist {
-      background: #${base02-hex} !important;
+      background-color: #${base02-hex} !important;
       color: #${base05-hex} !important;
     }
 

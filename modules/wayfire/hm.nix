@@ -25,18 +25,15 @@ mkTarget {
   ];
 
   config = [
-    (
-      { fonts }:
-      {
-        wayland.windowManager.wayfire.settings.decoration.font =
-          "${fonts.monospace.name} ${toString fonts.sizes.desktop}";
-      }
-    )
+    ({ fonts }: {
+      wayland.windowManager.wayfire.settings.decoration.font =
+        "${fonts.monospace.name} ${toString fonts.sizes.desktop}";
+    })
     (
       { image, imageScalingMode }:
       let
         wayfireBackground = pkgs.runCommand "wayfire-background.png" { } ''
-          ${lib.getExe' pkgs.imagemagick "convert"} ${image} $out
+          ${lib.getExe' pkgs.imagemagick "magick"} ${image} $out
         '';
       in
       {
@@ -59,18 +56,15 @@ mkTarget {
         };
       }
     )
-    (
-      { targets }:
-      {
-        wayland.windowManager.wayfire.wf-shell.settings.panel.menu_icon =
-          lib.mkIf targets.nixos-icons.enable "${pkgs.nixos-icons}/share/icons/hicolor/256x256/apps/nix-snowflake.png";
-      }
-    )
+    ({ targets }: {
+      wayland.windowManager.wayfire.wf-shell.settings.panel.menu_icon =
+        lib.mkIf targets.nixos-icons.enable "${pkgs.nixos-icons}/share/icons/hicolor/256x256/apps/nix-snowflake.png";
+    })
     (
       { colors }:
       let
         rgba = rgb: a: "\\#${rgb}${a}";
-        rgb = (lib.flip rgba) "ff";
+        rgb = lib.flip rgba "ff";
       in
       {
         wayland.windowManager.wayfire = {

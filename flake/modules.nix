@@ -1,5 +1,4 @@
-{ inputs, self, ... }:
-{
+{ inputs, self, ... }: {
   flake = {
     nixosModules = {
       default = self.nixosModules.stylix;
@@ -13,7 +12,7 @@
                 inherit inputs;
                 paletteGenerator =
                   args.lib.mkDefault
-                    self.packages.${pkgs.stdenv.hostPlatform.system}.palette-generator;
+                    self.packages.${pkgs.stdenv.buildPlatform.system}.palette-generator;
                 base16 = inputs.base16.lib args;
                 homeManagerIntegration.module = self.homeModules.stylix;
               };
@@ -34,7 +33,7 @@
                 inherit inputs;
                 paletteGenerator =
                   args.lib.mkDefault
-                    self.packages.${pkgs.stdenv.hostPlatform.system}.palette-generator;
+                    self.packages.${pkgs.stdenv.buildPlatform.system}.palette-generator;
                 base16 = inputs.base16.lib args;
               };
             }
@@ -54,7 +53,7 @@
                 inherit inputs;
                 paletteGenerator =
                   args.lib.mkDefault
-                    self.packages.${pkgs.stdenv.hostPlatform.system}.palette-generator;
+                    self.packages.${pkgs.stdenv.buildPlatform.system}.palette-generator;
                 base16 = inputs.base16.lib args;
                 homeManagerIntegration.module = self.homeModules.stylix;
               };
@@ -74,7 +73,7 @@
               stylix = {
                 paletteGenerator =
                   args.lib.mkDefault
-                    self.packages.${pkgs.stdenv.hostPlatform.system}.palette-generator;
+                    self.packages.${pkgs.stdenv.buildPlatform.system}.palette-generator;
                 base16 = inputs.base16.lib args;
                 homeManagerIntegration.module = self.homeModules.stylix;
               };
